@@ -119,15 +119,6 @@ export const CHAPTERS: ChapterMeta[] = [
   {
     index: 3,
     number: '04',
-    label: 'Real car gallery',
-    shortLabel: 'Gallery',
-    headline: 'Our sedan in real weddings',
-    subline:
-      'Browse real photographs of our midnight-blue Maruti Suzuki Ciaz dressed for Patna weddings.',
-  },
-  {
-    index: 4,
-    number: '05',
     label: 'Reserve',
     shortLabel: 'Reserve',
     headline: 'Request your wedding date',
@@ -135,8 +126,8 @@ export const CHAPTERS: ChapterMeta[] = [
       'Send your ceremony date and pickup location directly to Kawish Areeb on WhatsApp.',
   },
   {
-    index: 5,
-    number: '06',
+    index: 4,
+    number: '05',
     label: 'Contact',
     shortLabel: 'Contact',
     headline: 'Connect in Patna',

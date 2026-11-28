@@ -6,15 +6,19 @@ import { BrandMark } from './BrandMark';
 interface HudOverlayProps {
   activeChapter: number;
   onSelectChapter: (idx: number) => void;
+  galleryOpen: boolean;
+  onOpenGallery: () => void;
 }
 
 export const HudOverlay: React.FC<HudOverlayProps> = ({
   activeChapter,
   onSelectChapter,
+  galleryOpen,
+  onOpenGallery,
 }) => {
   const navRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const [clipInset, setClipInset] = useState('inset(0 84% 0 0 round 8px)');
+  const [clipInset, setClipInset] = useState('inset(0 80% 0 0 round 8px)');
 
   const updateClip = useCallback(() => {
     const container = navRef.current;
@@ -91,8 +95,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         <div className="header-actions">
           <button
             type="button"
-            onClick={() => onSelectChapter(3)}
-            className={`btn-header-action ${activeChapter === 3 ? 'is-active' : ''}`}
+            onClick={onOpenGallery}
+            className={`btn-header-action ${galleryOpen ? 'is-active' : ''}`}
           >
             <Images size={16} strokeWidth={1.5} />
             <span>Gallery</span>
@@ -100,8 +104,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
 
           <button
             type="button"
-            onClick={() => onSelectChapter(5)}
-            className={`btn-header-action btn-header-contact ${activeChapter === 5 ? 'is-active' : ''}`}
+            onClick={() => onSelectChapter(4)}
+            className={`btn-header-action ${!galleryOpen && activeChapter === 4 ? 'is-active' : ''}`}
           >
             Contact
           </button>

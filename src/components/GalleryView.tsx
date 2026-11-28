@@ -1,13 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
-import { CHAPTERS, GALLERY_PHOTOS } from '../data/weddingData';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { GALLERY_PHOTOS } from '../data/weddingData';
 
-export const GalleryView: React.FC = () => {
+interface GalleryViewProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export const GalleryView: React.FC<GalleryViewProps> = ({ open, onClose }) => {
   const [photoIdx, setPhotoIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [swapping, setSwapping] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
@@ -30,21 +34,22 @@ export const GalleryView: React.FC = () => {
   );
 
   useEffect(() => {
+    if (!open) return;
     const activeThumb = thumbRefs.current[photoIdx];
     activeThumb?.scrollIntoView({
       behavior: 'smooth',
       inline: 'center',
       block: 'nearest',
     });
-  }, [photoIdx]);
+  }, [open, photoIdx]);
 
   useEffect(() => {
+    if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
-
-      if (e.key === 'Escape' && lightboxOpen) {
-        setLightboxOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
         return;
       }
       if (e.key === 'ArrowRight') {
@@ -60,7 +65,9 @@ export const GalleryView: React.FC = () => {
 
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [goToPhoto, lightboxOpen, photoIdx]);
+  }, [goToPhoto, onClose, open, photoIdx]);
+
+  if (!open) return null;
 
   const handleStageTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length !== 1) return;
@@ -86,29 +93,34 @@ export const GalleryView: React.FC = () => {
   const current = GALLERY_PHOTOS[photoIdx];
   const counterLabel = `${String(photoIdx + 1).padStart(2, '0')} / ${String(GALLERY_PHOTOS.length).padStart(2, '0')}`;
 
-  return (
-    <section className="stage stage-gallery" aria-label="Real wedding car gallery">
-      <div className="gallery-shell">
+  return createPortal(
+    <div
+      className="gallery-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Real wedding car gallery"
+      onClick={onClose}
+    >
+      <div className="gallery-shell" onClick={(e) => e.stopPropagation()}>
         <div className="gallery-top">
           <div className="gallery-heading-group">
             <div className="sig-row">
-              <span className="sig-num tabular">{CHAPTERS[3].number}</span>
               <span className="sig-line" />
-              <span className="sig-text">{CHAPTERS[3].label}</span>
+              <span className="sig-text">Real car gallery</span>
             </div>
-            <h2 className="section-title">{CHAPTERS[3].headline}</h2>
+            <h2 className="section-title">Our sedan in real weddings</h2>
           </div>
 
           <div className="gallery-top-controls">
             <span className="gallery-counter tabular">{counterLabel}</span>
             <button
               type="button"
-              onClick={() => setLightboxOpen(true)}
+              onClick={onClose}
               className="icon-btn"
-              title="Expand photo"
-              aria-label="Expand photo fullscreen"
+              title="Close gallery"
+              aria-label="Close gallery"
             >
-              <Maximize2 size={16} strokeWidth={1.5} />
+              <X size={16} strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -130,16 +142,6 @@ export const GalleryView: React.FC = () => {
 
           <div
             className={`gallery-frame ${swapping ? `is-swapping dir-${direction > 0 ? 'next' : 'prev'}` : ''}`}
-            onClick={() => setLightboxOpen(true)}
-            role="button"
-            tabIndex={0}
-            aria-label={`View ${current.title} larger`}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setLightboxOpen(true);
-              }
-            }}
           >
             <img
               key={current.id}
@@ -189,65 +191,7 @@ export const GalleryView: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Fullscreen Lightbox Modal (portaled to body so it sits above fixed header/footer) */}
-      {lightboxOpen &&
-        createPortal(
-          <div
-            className="gallery-lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={current.title}
-            onClick={() => setLightboxOpen(false)}
-          >
-            <div className="lightbox-bar" onClick={(e) => e.stopPropagation()}>
-              <span className="lightbox-meta">
-                <span className="tabular text-accent">{counterLabel}</span> · {current.title}
-              </span>
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(false)}
-                className="icon-btn"
-                aria-label="Close expanded photo"
-              >
-                <X size={16} strokeWidth={1.5} />
-              </button>
-            </div>
-
-            <div
-              className="lightbox-body"
-              onClick={(e) => e.stopPropagation()}
-              onTouchStart={handleStageTouchStart}
-              onTouchEnd={handleStageTouchEnd}
-            >
-              <button
-                type="button"
-                onClick={() => goToPhoto(photoIdx - 1, -1)}
-                className="gallery-arrow"
-                aria-label="Previous photo"
-              >
-                <ChevronLeft size={18} strokeWidth={1.5} />
-              </button>
-
-              <img
-                src={current.src}
-                alt={current.title}
-                className={`lightbox-img ${swapping ? 'is-swapping' : ''}`}
-                draggable={false}
-              />
-
-              <button
-                type="button"
-                onClick={() => goToPhoto(photoIdx + 1, 1)}
-                className="gallery-arrow"
-                aria-label="Next photo"
-              >
-                <ChevronRight size={18} strokeWidth={1.5} />
-              </button>
-            </div>
-          </div>,
-          document.body
-        )}
-    </section>
+    </div>,
+    document.body
   );
 };

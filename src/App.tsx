@@ -3,6 +3,7 @@ import { CHAPTERS, type StudioMoodId } from './data/weddingData';
 import { StudioBackdrop } from './components/StudioBackdrop';
 import { HudOverlay } from './components/HudOverlay';
 import { SceneSections } from './components/SceneSections';
+import { GalleryView } from './components/GalleryView';
 import { LoadingScreen } from './components/LoadingScreen';
 
 const SWIPE_DISTANCE_PX = 56;
@@ -13,12 +14,14 @@ export function App() {
   const [activeChapter, setActiveChapter] = useState(0);
   const [studioMood, setStudioMood] = useState<StudioMoodId>('ivory');
   const [swipeProgress, setSwipeProgress] = useState(0);
+  const [galleryOpen, setGalleryOpen] = useState(false);
 
   const lastNavTimeRef = useRef(0);
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
 
   const goToChapter = useCallback((idx: number) => {
     const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+    setGalleryOpen(false);
     setActiveChapter(clamped);
   }, []);
 
@@ -29,9 +32,10 @@ export function App() {
     setActiveChapter((prev) => Math.max(0, Math.min(CHAPTERS.length - 1, prev + delta)));
   }, []);
 
-  // Wheel & Instant Keyboard Navigation (no sluggish delay on keyboard)
+  // Wheel & Instant Keyboard Navigation
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
+      if (galleryOpen) return;
       const target = e.target as HTMLElement | null;
       const scrollable = target?.closest('.surface-card, .package-drawer') as HTMLElement | null;
       if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 4) {
@@ -49,6 +53,7 @@ export function App() {
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (galleryOpen) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
 
@@ -67,16 +72,16 @@ export function App() {
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [stepChapter]);
+  }, [galleryOpen, stepChapter]);
 
   // 1:1 Vertical Touch Swipe with Velocity Threshold + Boundary Rubber-Band Damping
   useEffect(() => {
     const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length !== 1) return;
+      if (galleryOpen || e.touches.length !== 1) return;
       const target = e.target as HTMLElement | null;
       if (
         target?.closest(
-          'input, select, textarea, button, a, .package-drawer, .occasion-cards, .gallery-stage, .gallery-thumbs, .gallery-lightbox'
+          'input, select, textarea, button, a, .package-drawer, .occasion-cards, .gallery-modal-backdrop'
         )
       ) {
         touchStartRef.current = null;
@@ -90,11 +95,10 @@ export function App() {
     };
 
     const onTouchMove = (e: TouchEvent) => {
-      if (!touchStartRef.current || e.touches.length !== 1) return;
+      if (galleryOpen || !touchStartRef.current || e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - touchStartRef.current.x;
       const dy = e.touches[0].clientY - touchStartRef.current.y;
 
-      // Ignore predominantly horizontal gestures
       if (Math.abs(dx) > Math.abs(dy)) {
         setSwipeProgress(0);
         return;
@@ -108,7 +112,7 @@ export function App() {
     };
 
     const onTouchEnd = (e: TouchEvent) => {
-      if (!touchStartRef.current || e.changedTouches.length === 0) {
+      if (galleryOpen || !touchStartRef.current || e.changedTouches.length === 0) {
         setSwipeProgress(0);
         return;
       }
@@ -137,7 +141,7 @@ export function App() {
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', onTouchEnd);
     };
-  }, [activeChapter, stepChapter]);
+  }, [activeChapter, galleryOpen, stepChapter]);
 
   return (
     <div className="app-viewport">
@@ -152,6 +156,8 @@ export function App() {
       <HudOverlay
         activeChapter={activeChapter}
         onSelectChapter={goToChapter}
+        galleryOpen={galleryOpen}
+        onOpenGallery={() => setGalleryOpen((o) => !o)}
       />
 
       <SceneSections
@@ -160,6 +166,8 @@ export function App() {
         studioMood={studioMood}
         onChangeMood={setStudioMood}
       />
+
+      <GalleryView open={galleryOpen} onClose={() => setGalleryOpen(false)} />
     </div>
   );
 }

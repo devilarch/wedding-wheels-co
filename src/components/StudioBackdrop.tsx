@@ -26,7 +26,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
 
   const heroVisible = activeChapter !== 1;
   const sideVisible = activeChapter === 1;
-  const contactMonogramVisible = activeChapter === 5;
+  const contactMonogramVisible = activeChapter === 4;
 
   return (
     <div className="studio-backdrop" aria-hidden="true">

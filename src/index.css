@@ -141,26 +141,17 @@ select {
   transform: translate3d(-4%, 2%, 0) scale(1.36);
 }
 
-/* Chapter 04 Gallery: dim studio backdrop quietly behind photo viewer */
-.studio-layer-hero.is-ch-3.is-visible {
-  opacity: 0.12;
-}
-
+/* Chapter 04 Reserve: shift sedan cleanly to the left behind the calm left side */
 .studio-layer-hero.is-ch-3 .studio-photo {
-  transform: translate3d(0, 0, 0) scale(0.96);
-}
-
-/* Chapter 05 Reserve: shift sedan cleanly to the left behind the calm left side */
-.studio-layer-hero.is-ch-4 .studio-photo {
   transform: translate3d(-26%, 0, 0) scale(0.95);
 }
 
-/* Chapter 06 Contact: softly recessed car silhouette */
-.studio-layer-hero.is-ch-5.is-visible {
+/* Chapter 05 Contact: softly recessed car silhouette */
+.studio-layer-hero.is-ch-4.is-visible {
   opacity: 0.2;
 }
 
-.studio-layer-hero.is-ch-5 .studio-photo {
+.studio-layer-hero.is-ch-4 .studio-photo {
   transform: translate3d(-28%, 0, 0) scale(0.92);
 }
 
@@ -1103,11 +1094,22 @@ select {
 }
 
 /* =========================================================
-   CHAPTER 04: REAL CAR GALLERY VIEWER
+   REAL CAR GALLERY MODAL VIEWER (OPENED VIA TOPBAR GALLERY)
    ========================================================= */
-.stage-gallery {
-  justify-content: center;
+.gallery-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 8, 12, 0.88);
+  display: flex;
   align-items: center;
+  justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  pointer-events: auto;
+  transition: opacity 220ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 .gallery-shell {
@@ -1119,8 +1121,14 @@ select {
   gap: 12px;
   padding: 20px;
   border-radius: 16px;
-  background: var(--surface-card);
-  border: 1px solid var(--hairline);
+  background: #0e1016;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  transition: opacity 240ms var(--ease-drawer), transform 260ms var(--ease-drawer);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
 }
 
 .gallery-top {
@@ -1169,7 +1177,6 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: zoom-in;
   transition: opacity 190ms var(--ease-out),
     transform 220ms var(--ease-out),
     filter 180ms ease;
@@ -1311,62 +1318,6 @@ select {
   display: block;
 }
 
-/* Lightbox */
-.gallery-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: rgba(6, 8, 12, 0.94);
-  display: flex;
-  flex-direction: column;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px));
-  pointer-events: auto;
-  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
-  @starting-style {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-.lightbox-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.lightbox-meta {
-  font-size: 13px;
-  color: var(--text-primary);
-}
-
-.text-accent {
-  color: var(--accent);
-}
-
-.lightbox-body {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-
-.lightbox-img {
-  max-width: calc(100% - 104px);
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 10px;
-  transition: opacity 180ms ease, filter 180ms ease;
-}
-
-.lightbox-img.is-swapping {
-  opacity: 0.5;
-  filter: blur(2px);
-}
-
 /* =========================================================
    HOVER MEDIA QUERY (NO STICKY TOUCH HOVER) & REDUCED MOTION
    ========================================================= */
@@ -1404,10 +1355,10 @@ select {
   .btn-primary,
   .btn-secondary,
   .occasion-card,
+  .gallery-modal-backdrop,
+  .gallery-shell,
   .gallery-frame,
-  .gallery-thumb-btn,
-  .gallery-lightbox,
-  .lightbox-img {
+  .gallery-thumb-btn {
     animation: none !important;
     transition-duration: 120ms;
     transform: none !important;
@@ -1509,8 +1460,8 @@ select {
     transform: translate3d(-4%, 4%, 0) scale(1.22);
   }
 
-  .studio-layer-hero.is-ch-4 .studio-photo,
-  .studio-layer-hero.is-ch-5 .studio-photo {
+  .studio-layer-hero.is-ch-3 .studio-photo,
+  .studio-layer-hero.is-ch-4 .studio-photo {
     transform: translate3d(0, 0, 0) scale(0.95);
   }
 
@@ -1524,8 +1475,12 @@ select {
     font-size: 12px;
   }
 
+  .gallery-modal-backdrop {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
   .gallery-shell {
-    height: calc(100dvh - 144px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    height: min(620px, 100%);
     padding: 14px;
     gap: 10px;
   }
@@ -1547,10 +1502,6 @@ select {
 
   .gallery-thumbs {
     max-width: 100%;
-  }
-
-  .lightbox-img {
-    max-width: calc(100% - 80px);
   }
 
   .studio-layer-side {

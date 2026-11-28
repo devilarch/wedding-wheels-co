@@ -21,7 +21,6 @@ import {
   buildWhatsAppLink,
   type StudioMoodId,
 } from '../data/weddingData';
-import { GalleryView } from './GalleryView';
 
 interface SceneSectionsProps {
   activeChapter: number;
@@ -149,7 +148,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
 
               <button
                 type="button"
-                onClick={() => onSelectChapter(5)}
+                onClick={() => onSelectChapter(4)}
                 className="btn-secondary"
               >
                 <Phone size={16} strokeWidth={1.5} />
@@ -304,21 +303,18 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
         </section>
       )}
 
-      {/* 04 · Real Car Gallery (One-by-One Viewer) */}
-      {activeChapter === 3 && <GalleryView />}
-
-      {/* 05 · Reserve */}
-      {activeChapter === 4 && (
+      {/* 04 · Reserve */}
+      {activeChapter === 3 && (
         <section className="stage stage-right" aria-label="Reserve a wedding sedan">
           <div className="surface-card">
             <div className="sig-row">
-              <span className="sig-num tabular">{CHAPTERS[4].number}</span>
+              <span className="sig-num tabular">{CHAPTERS[3].number}</span>
               <span className="sig-line" />
-              <span className="sig-text">{CHAPTERS[4].label}</span>
+              <span className="sig-text">{CHAPTERS[3].label}</span>
             </div>
 
-            <h2 className="section-title">{CHAPTERS[4].headline}</h2>
-            <p className="section-lead">{CHAPTERS[4].subline}</p>
+            <h2 className="section-title">{CHAPTERS[3].headline}</h2>
+            <p className="section-lead">{CHAPTERS[3].subline}</p>
 
             <div className="form-grid">
               <label className="form-field field">
@@ -375,7 +371,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
               </a>
               <button
                 type="button"
-                onClick={() => onSelectChapter(5)}
+                onClick={() => onSelectChapter(4)}
                 className="btn-secondary"
               >
                 <span>Direct contact</span>
@@ -386,19 +382,19 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
         </section>
       )}
 
-      {/* 06 · Contact */}
-      {activeChapter === 5 && (
+      {/* 05 · Contact */}
+      {activeChapter === 4 && (
         <section className="stage stage-right" aria-label="Contact Wedding Wheels Co.">
           <div className="contact-layout">
             <div className="surface-card contact-card">
               <div className="sig-row">
-                <span className="sig-num tabular">{CHAPTERS[5].number}</span>
+                <span className="sig-num tabular">{CHAPTERS[4].number}</span>
                 <span className="sig-line" />
-                <span className="sig-text">{CHAPTERS[5].label}</span>
+                <span className="sig-text">{CHAPTERS[4].label}</span>
               </div>
 
-              <h2 className="section-title">{CHAPTERS[5].headline}</h2>
-              <p className="section-lead">{CHAPTERS[5].subline}</p>
+              <h2 className="section-title">{CHAPTERS[4].headline}</h2>
+              <p className="section-lead">{CHAPTERS[4].subline}</p>
 
               <div className="contact-grid">
                 <div className="contact-tile">
