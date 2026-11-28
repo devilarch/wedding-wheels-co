@@ -1,14 +1,3 @@
-export type StudioMoodId = 'ivory' | 'evening' | 'courtyard';
-
-export interface StudioMood {
-  id: StudioMoodId;
-  name: string;
-  subtitle: string;
-  warmth: number;
-  exposure: number;
-  swatchHex: string;
-}
-
 export interface ChapterMeta {
   index: number;
   number: string;
@@ -60,33 +49,6 @@ export const BRAND_INFO = {
   city: 'Patna, Bihar',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ashiana+Road+Patna+Bihar',
 };
-
-export const STUDIO_MOODS: StudioMood[] = [
-  {
-    id: 'ivory',
-    name: 'Studio Ivory',
-    subtitle: 'Crisp showroom balance',
-    warmth: 0.0,
-    exposure: 1.0,
-    swatchHex: '#f5f2eb',
-  },
-  {
-    id: 'evening',
-    name: 'Golden Baraat',
-    subtitle: 'Warm ceremonial light',
-    warmth: 0.35,
-    exposure: 1.08,
-    swatchHex: '#d4af37',
-  },
-  {
-    id: 'courtyard',
-    name: 'Midnight Courtyard',
-    subtitle: 'Deep sapphire contrast',
-    warmth: -0.18,
-    exposure: 0.94,
-    swatchHex: '#25427a',
-  },
-];
 
 export const CHAPTERS: ChapterMeta[] = [
   {

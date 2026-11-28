@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CHAPTERS, type StudioMoodId } from './data/weddingData';
+import { CHAPTERS } from './data/weddingData';
 import { StudioBackdrop } from './components/StudioBackdrop';
 import { HudOverlay } from './components/HudOverlay';
 import { SceneSections } from './components/SceneSections';
@@ -12,7 +12,6 @@ const SWIPE_VELOCITY_THRESHOLD = 0.11;
 export function App() {
   const [loaded, setLoaded] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
-  const [studioMood, setStudioMood] = useState<StudioMoodId>('ivory');
   const [swipeProgress, setSwipeProgress] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
 
@@ -147,7 +146,6 @@ export function App() {
     <div className="app-viewport">
       <StudioBackdrop
         activeChapter={activeChapter}
-        studioMood={studioMood}
         swipeProgress={swipeProgress}
       />
 
@@ -163,8 +161,6 @@ export function App() {
       <SceneSections
         activeChapter={activeChapter}
         onSelectChapter={goToChapter}
-        studioMood={studioMood}
-        onChangeMood={setStudioMood}
       />
 
       <GalleryView open={galleryOpen} onClose={() => setGalleryOpen(false)} />

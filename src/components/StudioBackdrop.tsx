@@ -1,27 +1,15 @@
 import React from 'react';
-import { STUDIO_MOODS, type StudioMoodId } from '../data/weddingData';
 import { BrandMark } from './BrandMark';
 
 interface StudioBackdropProps {
   activeChapter: number;
-  studioMood: StudioMoodId;
   swipeProgress: number;
 }
 
 export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
   activeChapter,
-  studioMood,
   swipeProgress,
 }) => {
-  const mood = STUDIO_MOODS.find((m) => m.id === studioMood) ?? STUDIO_MOODS[0];
-
-  const moodFilter =
-    mood.id === 'evening'
-      ? 'sepia(0.14) saturate(1.12) brightness(1.04)'
-      : mood.id === 'courtyard'
-        ? 'contrast(1.08) brightness(0.92) saturate(0.96)'
-        : 'none';
-
   const dragShiftY = -swipeProgress * 48;
 
   const heroVisible = activeChapter !== 1;
@@ -34,7 +22,6 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
         className={`studio-layer studio-layer-hero is-ch-${activeChapter} ${heroVisible ? 'is-visible' : ''}`}
         style={{
           transform: `translate3d(0, ${dragShiftY}px, 0)`,
-          filter: moodFilter,
         }}
       >
         <img
@@ -49,7 +36,6 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
         className={`studio-layer studio-layer-side ${sideVisible ? 'is-visible' : ''}`}
         style={{
           transform: `translate3d(0, ${dragShiftY}px, 0)`,
-          filter: moodFilter,
         }}
       >
         <img

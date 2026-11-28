@@ -16,24 +16,18 @@ import {
   BRAND_INFO,
   CHAPTERS,
   CRAFT_HIGHLIGHTS,
-  STUDIO_MOODS,
   WEDDING_PACKAGES,
   buildWhatsAppLink,
-  type StudioMoodId,
 } from '../data/weddingData';
 
 interface SceneSectionsProps {
   activeChapter: number;
   onSelectChapter: (idx: number) => void;
-  studioMood: StudioMoodId;
-  onChangeMood: (mood: StudioMoodId) => void;
 }
 
 export const SceneSections: React.FC<SceneSectionsProps> = ({
   activeChapter,
   onSelectChapter,
-  studioMood,
-  onChangeMood,
 }) => {
   const [selectedPkgIndex, setSelectedPkgIndex] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -109,13 +103,11 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
 
   const currentPkg = WEDDING_PACKAGES[selectedPkgIndex];
   const currentCraft = CRAFT_HIGHLIGHTS[selectedCraft];
-  const selectedMoodObj = STUDIO_MOODS.find((m) => m.id === studioMood) ?? STUDIO_MOODS[0];
 
   const customInquiryHref = buildWhatsAppLink(
     `Hello ${BRAND_INFO.owner} ji,\nI would like to enquire about ${BRAND_INFO.name}.\n` +
       `Name: ${guestName || 'Guest'}\n` +
       `Occasion: ${occasion}\n` +
-      `Preferred lighting/style: ${selectedMoodObj.name}\n` +
       `Date: ${eventDate || 'To be confirmed'}\n` +
       `Pickup area: ${pickupArea || 'Patna'}\n` +
       `Please share availability and tariff.`
@@ -266,20 +258,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
 
             <h2 className="section-title">{CHAPTERS[2].headline}</h2>
             <p className="section-lead">{CHAPTERS[2].subline}</p>
-
-            <div className="mood-row" role="group" aria-label="Studio lighting">
-              {STUDIO_MOODS.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => onChangeMood(m.id)}
-                  className={`mood-btn ${studioMood === m.id ? 'is-active' : ''}`}
-                >
-                  <span className="mood-dot" style={{ backgroundColor: m.swatchHex }} />
-                  <span>{m.name}</span>
-                </button>
-              ))}
-            </div>
 
             <div className="craft-list">
               {CRAFT_HIGHLIGHTS.map((item, idx) => (
