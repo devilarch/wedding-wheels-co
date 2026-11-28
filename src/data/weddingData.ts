@@ -124,7 +124,7 @@ export const CHAPTERS: ChapterMeta[] = [
     shortLabel: 'Contact',
     headline: 'Connect in Patna',
     subline:
-      'Call, message on WhatsApp, or scan the QR code to check availability and rates.',
+      'Call or message Kawish Areeb on WhatsApp to check availability and rates.',
   },
 ];
 

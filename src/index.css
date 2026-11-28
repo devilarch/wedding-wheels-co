@@ -31,6 +31,11 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
 html,
 body,
 #root {
@@ -39,13 +44,13 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
   background-color: var(--bg-studio);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  user-select: none;
 }
 
 button,
@@ -53,6 +58,10 @@ a {
   font-family: inherit;
   color: inherit;
   text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 button:focus-visible,
@@ -226,8 +235,8 @@ select {
   top: 0;
   left: 0;
   right: 0;
-  height: 64px;
-  padding: 0 24px;
+  height: calc(64px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 24px 0;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -386,8 +395,8 @@ select {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 56px;
-  padding: 0 24px;
+  height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding: 0 24px env(safe-area-inset-bottom, 0px);
   z-index: 30;
   display: flex;
   align-items: center;
@@ -1145,10 +1154,20 @@ select {
   }
 }
 
+@media (pointer: coarse) {
+  .field input,
+  .field select {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 640px) {
-  .site-header,
+  .site-header {
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+  }
+
   .site-footer {
-    padding: 0 16px;
+    padding: 0 16px env(safe-area-inset-bottom, 0px);
   }
 
   .brand-city,
@@ -1158,23 +1177,63 @@ select {
     display: none;
   }
 
-  .studio-layer-hero .studio-photo {
-    object-fit: contain;
-    object-position: center 22%;
+  /* Position hero sedan cleanly in the upper 46% of the phone screen */
+  .studio-layer-hero {
+    top: calc(52px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    height: 46dvh;
   }
 
-  .studio-layer-hero.is-ch-0 .studio-photo,
-  .studio-layer-hero.is-ch-2 .studio-photo,
-  .studio-layer-hero.is-ch-3 .studio-photo {
-    transform: translate3d(0, -14%, 0) scale(1.18);
+  .studio-layer-hero .studio-photo {
+    object-fit: cover;
+    object-position: 74% 52%;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 72%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 72%,
+      transparent 100%
+    );
+  }
+
+  .studio-layer-hero.is-ch-0 .studio-photo {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .studio-layer-hero.is-ch-2 .studio-photo {
+    transform: translate3d(-4%, 4%, 0) scale(1.22);
+  }
+
+  .studio-layer-hero.is-ch-3 .studio-photo,
+  .studio-layer-hero.is-ch-4 .studio-photo {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+
+  .studio-layer-side {
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    height: 36dvh;
   }
 
   .studio-layer-side .studio-photo {
-    padding: 56px 12px 210px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    padding: 0;
+    mask-image: radial-gradient(ellipse 84% 72% at 50% 50%, #000 45%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 50%, #000 45%, transparent 90%);
   }
 
   .stages-layer {
-    padding: 68px 16px 64px;
+    padding: calc(64px + env(safe-area-inset-top, 0px)) 16px calc(60px + env(safe-area-inset-bottom, 0px));
   }
 
   .stage {
@@ -1189,34 +1248,145 @@ select {
   }
 
   .hero-headline {
-    font-size: 36px;
+    font-size: 34px;
+  }
+
+  .hero-lead {
+    margin-bottom: 16px;
+    font-size: 14px;
   }
 
   .stage-fleet {
+    align-items: stretch;
     justify-content: flex-end;
     gap: 12px;
+  }
+
+  .fleet-header {
+    text-align: left;
+    max-width: 100%;
   }
 
   .occasion-cards {
     width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    padding-right: 28px;
     padding-bottom: 4px;
   }
 
   .occasion-card {
-    min-width: 164px;
+    min-width: 144px;
+    padding: 10px 12px;
     flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .fleet-dock-actions {
+    width: 100%;
+  }
+
+  .fleet-dock-actions .btn-secondary,
+  .fleet-dock-actions .btn-primary {
+    flex: 1;
+    white-space: nowrap;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .package-drawer {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    background: #10131c;
+    overscroll-behavior: contain;
   }
 
   .surface-card {
     padding: 16px;
-    max-height: 62dvh;
+    max-height: calc(100dvh - 144px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
   }
 
-  .craft-list,
-  .form-grid,
+  .section-title {
+    font-size: 26px;
+  }
+
+  .section-lead {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .mood-row {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .mood-btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .craft-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .craft-item {
+    height: auto;
+    min-height: 40px;
+    padding: 6px 10px;
+  }
+
+  .craft-title {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .detail-box {
+    padding: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .field select {
+    text-overflow: ellipsis;
+    padding-right: 8px;
+  }
+
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .contact-tile {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .tile-value {
+    font-size: 13px;
+  }
+
+  .card-actions {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .card-actions .btn-primary,
+  .card-actions .btn-secondary {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    padding: 0 12px;
+    font-size: 13px;
   }
 }

@@ -198,7 +198,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                 onClick={() => setDrawerOpen((o) => !o)}
                 className="btn-secondary"
               >
-                <span>{drawerOpen ? 'Hide details' : 'Package details'}</span>
+                <span>{drawerOpen ? 'Hide details' : 'Details'}</span>
               </button>
               <a
                 href={buildWhatsAppLink(currentPkg.whatsappPrefill)}
@@ -207,7 +207,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                 className="btn-primary"
               >
                 <MessageCircle size={16} strokeWidth={1.5} />
-                <span>Book {currentPkg.title}</span>
+                <span>Book on WhatsApp</span>
               </a>
             </div>
           </div>
@@ -322,16 +322,18 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
             <p className="section-lead">{CHAPTERS[3].subline}</p>
 
             <div className="form-grid">
-              <label className="field">
+              <label className="form-field field">
                 <span>Your name</span>
                 <input
                   type="text"
+                  autoComplete="name"
+                  enterKeyHint="next"
                   placeholder="Rahul Sharma"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                 />
               </label>
-              <label className="field">
+              <label className="form-field field">
                 <span>Wedding date</span>
                 <input
                   type="date"
@@ -339,7 +341,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                   onChange={(e) => setEventDate(e.target.value)}
                 />
               </label>
-              <label className="field">
+              <label className="form-field field">
                 <span>Occasion</span>
                 <select value={occasion} onChange={(e) => setOccasion(e.target.value)}>
                   {WEDDING_PACKAGES.map((p) => (
@@ -350,10 +352,11 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                   <option value="Pre-wedding shoot">Pre-wedding shoot</option>
                 </select>
               </label>
-              <label className="field">
+              <label className="form-field field">
                 <span>Pickup area</span>
                 <input
                   type="text"
+                  enterKeyHint="done"
                   placeholder="Ashiana Road, Patna"
                   value={pickupArea}
                   onChange={(e) => setPickupArea(e.target.value)}
@@ -369,7 +372,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                 className="btn-primary"
               >
                 <MessageCircle size={16} strokeWidth={1.5} />
-                <span>Send inquiry on WhatsApp</span>
+                <span>Send on WhatsApp</span>
               </a>
               <button
                 type="button"
