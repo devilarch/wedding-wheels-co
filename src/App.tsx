@@ -74,7 +74,11 @@ export function App() {
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length !== 1) return;
       const target = e.target as HTMLElement | null;
-      if (target?.closest('input, select, textarea, button, a, .package-drawer, .occasion-cards')) {
+      if (
+        target?.closest(
+          'input, select, textarea, button, a, .package-drawer, .occasion-cards, .gallery-stage, .gallery-thumbs, .gallery-lightbox'
+        )
+      ) {
         touchStartRef.current = null;
         return;
       }

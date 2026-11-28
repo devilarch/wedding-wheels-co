@@ -21,6 +21,7 @@ import {
   buildWhatsAppLink,
   type StudioMoodId,
 } from '../data/weddingData';
+import { GalleryView } from './GalleryView';
 
 interface SceneSectionsProps {
   activeChapter: number;
@@ -62,7 +63,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
       .catch(() => {});
   }, []);
 
-  // Close drawer cleanly on Escape or chapter leave
   useEffect(() => {
     if (activeChapter !== 1 && drawerOpen) {
       setDrawerOpen(false);
@@ -79,7 +79,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
     return () => window.removeEventListener('keydown', onEsc);
   }, [drawerOpen]);
 
-  // Emil's blur-bridged micro-crossfade for state text swaps
   const handleSelectCraft = (idx: number) => {
     if (idx === selectedCraft) return;
     setCraftSwapping(true);
@@ -125,7 +124,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
 
   return (
     <main className="stages-layer">
-      {/* 01 · Arrival (Open Hero — calm negative space on left, photorealistic sedan on right) */}
+      {/* 01 · Arrival */}
       {activeChapter === 0 && (
         <section className="stage stage-hero" aria-label="Arrival">
           <div className="hero-editorial">
@@ -150,7 +149,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
 
               <button
                 type="button"
-                onClick={() => onSelectChapter(4)}
+                onClick={() => onSelectChapter(5)}
                 className="btn-secondary"
               >
                 <Phone size={16} strokeWidth={1.5} />
@@ -161,7 +160,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
         </section>
       )}
 
-      {/* 02 · Fleet & Packages (Full side-profile view + compact bottom occasion rail + expandable detail drawer) */}
+      {/* 02 · Fleet & Packages */}
       {activeChapter === 1 && (
         <section className="stage stage-fleet" aria-label="Fleet and packages">
           <div className="fleet-header">
@@ -212,7 +211,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
             </div>
           </div>
 
-          {/* Slide-up Detail Drawer using Emil's --ease-drawer */}
           <div
             className={`package-drawer ${drawerOpen ? 'is-open' : ''}`}
             role="dialog"
@@ -257,7 +255,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
         </section>
       )}
 
-      {/* 03 · Craft & Florals (Macro zoom onto hood florals + studio lighting + 4 craft highlights) */}
+      {/* 03 · Craft & Florals */}
       {activeChapter === 2 && (
         <section className="stage stage-left" aria-label="Craft and florals">
           <div className="surface-card">
@@ -270,7 +268,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
             <h2 className="section-title">{CHAPTERS[2].headline}</h2>
             <p className="section-lead">{CHAPTERS[2].subline}</p>
 
-            {/* Studio lighting selector */}
             <div className="mood-row" role="group" aria-label="Studio lighting">
               {STUDIO_MOODS.map((m) => (
                 <button
@@ -285,7 +282,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
               ))}
             </div>
 
-            {/* 4 Poster Promises */}
             <div className="craft-list">
               {CRAFT_HIGHLIGHTS.map((item, idx) => (
                 <button
@@ -308,18 +304,21 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
         </section>
       )}
 
-      {/* 04 · Reserve (Sedan on left, crisp reservation builder on right) */}
-      {activeChapter === 3 && (
+      {/* 04 · Real Car Gallery (One-by-One Viewer) */}
+      {activeChapter === 3 && <GalleryView />}
+
+      {/* 05 · Reserve */}
+      {activeChapter === 4 && (
         <section className="stage stage-right" aria-label="Reserve a wedding sedan">
           <div className="surface-card">
             <div className="sig-row">
-              <span className="sig-num tabular">{CHAPTERS[3].number}</span>
+              <span className="sig-num tabular">{CHAPTERS[4].number}</span>
               <span className="sig-line" />
-              <span className="sig-text">{CHAPTERS[3].label}</span>
+              <span className="sig-text">{CHAPTERS[4].label}</span>
             </div>
 
-            <h2 className="section-title">{CHAPTERS[3].headline}</h2>
-            <p className="section-lead">{CHAPTERS[3].subline}</p>
+            <h2 className="section-title">{CHAPTERS[4].headline}</h2>
+            <p className="section-lead">{CHAPTERS[4].subline}</p>
 
             <div className="form-grid">
               <label className="form-field field">
@@ -376,7 +375,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
               </a>
               <button
                 type="button"
-                onClick={() => onSelectChapter(4)}
+                onClick={() => onSelectChapter(5)}
                 className="btn-secondary"
               >
                 <span>Direct contact</span>
@@ -387,19 +386,19 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
         </section>
       )}
 
-      {/* 05 · Contact & Patna Studio */}
-      {activeChapter === 4 && (
+      {/* 06 · Contact */}
+      {activeChapter === 5 && (
         <section className="stage stage-right" aria-label="Contact Wedding Wheels Co.">
           <div className="contact-layout">
             <div className="surface-card contact-card">
               <div className="sig-row">
-                <span className="sig-num tabular">{CHAPTERS[4].number}</span>
+                <span className="sig-num tabular">{CHAPTERS[5].number}</span>
                 <span className="sig-line" />
-                <span className="sig-text">{CHAPTERS[4].label}</span>
+                <span className="sig-text">{CHAPTERS[5].label}</span>
               </div>
 
-              <h2 className="section-title">{CHAPTERS[4].headline}</h2>
-              <p className="section-lead">{CHAPTERS[4].subline}</p>
+              <h2 className="section-title">{CHAPTERS[5].headline}</h2>
+              <p className="section-lead">{CHAPTERS[5].subline}</p>
 
               <div className="contact-grid">
                 <div className="contact-tile">

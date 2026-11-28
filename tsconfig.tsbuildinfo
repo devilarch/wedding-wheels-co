@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/brandmark.tsx","./src/components/hudoverlay.tsx","./src/components/loadingscreen.tsx","./src/components/scenesections.tsx","./src/components/studiobackdrop.tsx","./src/data/weddingdata.ts"],"version":"5.8.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/brandmark.tsx","./src/components/galleryview.tsx","./src/components/hudoverlay.tsx","./src/components/loadingscreen.tsx","./src/components/scenesections.tsx","./src/components/studiobackdrop.tsx","./src/data/weddingdata.ts"],"version":"5.8.3"}

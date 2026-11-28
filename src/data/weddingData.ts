@@ -36,6 +36,14 @@ export interface WeddingPackage {
   whatsappPrefill: string;
 }
 
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  title: string;
+  caption: string;
+  category: string;
+}
+
 export const BRAND_INFO = {
   name: 'Wedding Wheels Co.',
   shortName: 'WW',
@@ -106,11 +114,20 @@ export const CHAPTERS: ChapterMeta[] = [
     shortLabel: 'Craft',
     headline: 'Every detail prepared to arrive early',
     subline:
-      'Fresh white rose hood bouquets, silk satin ribbons, and courteous uniformed chauffeurs.',
+      'Fresh floral hood bouquets, silk satin ribbons, and courteous uniformed chauffeurs.',
   },
   {
     index: 3,
     number: '04',
+    label: 'Real car gallery',
+    shortLabel: 'Gallery',
+    headline: 'Our sedan in real weddings',
+    subline:
+      'Browse real photographs of our midnight-blue Maruti Suzuki Ciaz dressed for Patna weddings.',
+  },
+  {
+    index: 4,
+    number: '05',
     label: 'Reserve',
     shortLabel: 'Reserve',
     headline: 'Request your wedding date',
@@ -118,13 +135,65 @@ export const CHAPTERS: ChapterMeta[] = [
       'Send your ceremony date and pickup location directly to Kawish Areeb on WhatsApp.',
   },
   {
-    index: 4,
-    number: '05',
+    index: 5,
+    number: '06',
     label: 'Contact',
     shortLabel: 'Contact',
     headline: 'Connect in Patna',
     subline:
       'Call or message Kawish Areeb on WhatsApp to check availability and rates.',
+  },
+];
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'real-3',
+    src: '/images/gallery/photo-3.jpg',
+    title: 'Ceremonial hood & jasmine styling',
+    caption: 'Front three-quarter view dressed with rose blooms, jasmine strings, and satin drape.',
+    category: 'Wedding decor',
+  },
+  {
+    id: 'real-2',
+    src: '/images/gallery/photo-2.jpg',
+    title: 'Side profile ready for Baraat',
+    caption: 'Full side stance with rose clusters, door-handle ribbons, and alloy wheels.',
+    category: 'Full exterior',
+  },
+  {
+    id: 'real-1',
+    src: '/images/gallery/photo-1.jpg',
+    title: 'Evening banquet venue arrival',
+    caption: 'Our decorated midnight-blue Ciaz parked at a Patna wedding reception entrance.',
+    category: 'Venue arrival',
+  },
+  {
+    id: 'real-4',
+    src: '/images/gallery/photo-4.jpg',
+    title: 'Rear styling & ribbon trails',
+    caption: 'Fresh roses, chrome garnish, and rear decklid spoiler dressed for the ceremony.',
+    category: 'Rear detail',
+  },
+  {
+    id: 'real-5',
+    src: '/images/gallery/photo-5.jpg',
+    title: 'Mirror-finish midnight sapphire paint',
+    caption: 'Detailed and prepped with ceremonial red ribbons before wedding pickup.',
+    category: 'Showroom prep',
+  },
+  {
+    id: 'real-6',
+    src: '/images/gallery/photo-6.jpg',
+    title: 'Ivory lounge cabin & evening stance',
+    caption: 'Plush light-ivory interior seating visible through tinted glass at dusk.',
+    category: 'Evening arrival',
+  },
+  {
+    id: 'real-7',
+    src: '/images/gallery/photo-7.jpg',
+    title: 'Roofline & interior view',
+    caption: 'Clean dual-tone cream cabin and sculpted sedan proportions.',
+    category: 'Cabin view',
   },
 ];
 
