@@ -23,8 +23,8 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
         ? 'contrast(1.08) brightness(0.92) saturate(0.96)'
         : 'none';
 
-  // Live 1:1 drag offset during touch swipe (tracks finger smoothly)
-  const dragShiftX = -swipeProgress * 64;
+  // Live 1:1 vertical drag offset during touch swipe (tracks finger smoothly)
+  const dragShiftY = -swipeProgress * 48;
 
   // Chapter-specific composition classes for pure GPU transform/opacity transitions
   const heroVisible = activeChapter !== 1;
@@ -37,7 +37,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
       <div
         className={`studio-layer studio-layer-hero is-ch-${activeChapter} ${heroVisible ? 'is-visible' : ''}`}
         style={{
-          transform: `translate3d(${dragShiftX}px, 0, 0)`,
+          transform: `translate3d(0, ${dragShiftY}px, 0)`,
           filter: moodFilter,
         }}
       >
@@ -53,7 +53,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
       <div
         className={`studio-layer studio-layer-side ${sideVisible ? 'is-visible' : ''}`}
         style={{
-          transform: `translate3d(${dragShiftX}px, 0, 0)`,
+          transform: `translate3d(0, ${dragShiftY}px, 0)`,
           filter: moodFilter,
         }}
       >

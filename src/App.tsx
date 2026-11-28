@@ -45,8 +45,6 @@ export function App() {
 
       if (Math.abs(e.deltaY) > 22) {
         stepChapter(e.deltaY > 0 ? 1 : -1);
-      } else if (Math.abs(e.deltaX) > 28) {
-        stepChapter(e.deltaX > 0 ? 1 : -1);
       }
     };
 
@@ -71,12 +69,12 @@ export function App() {
     };
   }, [stepChapter]);
 
-  // 1:1 Touch Swipe with Velocity Threshold + Boundary Rubber-Band Damping
+  // 1:1 Vertical Touch Swipe with Velocity Threshold + Boundary Rubber-Band Damping
   useEffect(() => {
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length !== 1) return;
       const target = e.target as HTMLElement | null;
-      if (target?.closest('input, select, textarea, button, a, .package-drawer')) {
+      if (target?.closest('input, select, textarea, button, a, .package-drawer, .occasion-cards')) {
         touchStartRef.current = null;
         return;
       }
@@ -91,9 +89,14 @@ export function App() {
       if (!touchStartRef.current || e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - touchStartRef.current.x;
       const dy = e.touches[0].clientY - touchStartRef.current.y;
-      const primary = Math.abs(dy) >= Math.abs(dx) ? -dy : -dx;
 
-      let bias = Math.max(-0.45, Math.min(0.45, primary / 320));
+      // Ignore predominantly horizontal gestures
+      if (Math.abs(dx) > Math.abs(dy)) {
+        setSwipeProgress(0);
+        return;
+      }
+
+      let bias = Math.max(-0.45, Math.min(0.45, -dy / 320));
       if ((activeChapter === 0 && bias < 0) || (activeChapter === CHAPTERS.length - 1 && bias > 0)) {
         bias *= 0.28;
       }
@@ -111,15 +114,14 @@ export function App() {
       touchStartRef.current = null;
       setSwipeProgress(0);
 
-      const useVertical = Math.abs(dy) >= Math.abs(dx);
-      const dist = useVertical ? dy : dx;
-      const velocity = Math.abs(dist) / elapsed;
+      if (Math.abs(dy) <= Math.abs(dx)) return;
+      const velocity = Math.abs(dy) / elapsed;
 
       if (
-        Math.abs(dist) >= SWIPE_DISTANCE_PX ||
-        (Math.abs(dist) > 18 && velocity > SWIPE_VELOCITY_THRESHOLD)
+        Math.abs(dy) >= SWIPE_DISTANCE_PX ||
+        (Math.abs(dy) > 18 && velocity > SWIPE_VELOCITY_THRESHOLD)
       ) {
-        stepChapter(dist < 0 ? 1 : -1);
+        stepChapter(dy < 0 ? 1 : -1);
       }
     };
 
