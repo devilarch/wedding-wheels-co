@@ -16,6 +16,7 @@ import {
   BRAND_INFO,
   CHAPTERS,
   CRAFT_HIGHLIGHTS,
+  FLEET_CARS,
   WEDDING_PACKAGES,
   buildWhatsAppLink,
 } from '../data/weddingData';
@@ -34,6 +35,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
 }) => {
   const [weddingPick, setWeddingPick] = useState(WEDDING_CHIPS[0]);
   const [cabPick, setCabPick] = useState(CAB_CHIPS[0]);
+  const [selectedCarId, setSelectedCarId] = useState(FLEET_CARS[0].id);
   const [selectedPkgIndex, setSelectedPkgIndex] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedCraft, setSelectedCraft] = useState(0);
@@ -47,6 +49,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
   const [eventDate, setEventDate] = useState('');
   const [pickupArea, setPickupArea] = useState('Ashiana Road, Patna');
   const [occasion, setOccasion] = useState(WEDDING_PACKAGES[0].title);
+  const [preferredCar, setPreferredCar] = useState(`${FLEET_CARS[0].name} (${FLEET_CARS[0].variant.split(' · ')[0]})`);
 
   useEffect(() => {
     QRCode.toDataURL(BRAND_INFO.whatsappUrl, {
@@ -112,6 +115,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
   const customInquiryHref = buildWhatsAppLink(
     `Hello ${BRAND_INFO.owner} ji,\nI would like to enquire about ${BRAND_INFO.name}.\n` +
       `Name: ${guestName || 'Guest'}\n` +
+      `Vehicle: ${preferredCar}\n` +
       `Occasion: ${occasion}\n` +
       `Date: ${eventDate || 'To be confirmed'}\n` +
       `Pickup area: ${pickupArea || 'Patna'}\n` +
@@ -251,51 +255,110 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
       {/* 02 · Fleet & Packages */}
       {activeChapter === 1 && (
         <section className="stage stage-fleet" aria-label="Fleet and packages">
-          <div className="fleet-header">
-            <div className="sig-row">
-              <span className="sig-num tabular">{CHAPTERS[1].number}</span>
-              <span className="sig-line" />
-              <span className="sig-text">{CHAPTERS[1].label}</span>
+          <div className="fleet-stage-inner">
+            <div className="fleet-header">
+              <div className="sig-row">
+                <span className="sig-num tabular">{CHAPTERS[1].number}</span>
+                <span className="sig-line" />
+                <span className="sig-text">{CHAPTERS[1].label}</span>
+              </div>
+              <h2 className="section-title">{CHAPTERS[1].headline}</h2>
             </div>
-            <h2 className="section-title">{CHAPTERS[1].headline}</h2>
-          </div>
 
-          <div className="fleet-dock">
-            <div className="occasion-cards">
-              {WEDDING_PACKAGES.map((pkg, idx) => (
+            <div className="fleet-cars-grid" role="list" aria-label="Available vehicles">
+              {FLEET_CARS.map((car) => {
+                const isSelected = selectedCarId === car.id;
+                const carLabel = `${car.name} (${car.variant.split(' · ')[0]})`;
+                return (
+                  <article
+                    key={car.id}
+                    role="listitem"
+                    className={`fleet-car-card ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => {
+                      setSelectedCarId(car.id);
+                      setPreferredCar(carLabel);
+                    }}
+                  >
+                    <div className="fleet-car-media">
+                      <img
+                        src={car.image}
+                        alt={`${car.name} — ${car.variant}`}
+                        style={car.objectPosition ? { objectPosition: car.objectPosition } : undefined}
+                        draggable={false}
+                      />
+                      <span className="fleet-car-tag">{car.tag}</span>
+                    </div>
+                    <div className="fleet-car-body">
+                      <h3 className="fleet-car-name">{car.name}</h3>
+                      <div className="fleet-car-variant">{car.variant}</div>
+                      <p className="fleet-car-summary">{car.summary}</p>
+                      <div className="fleet-car-actions">
+                        <a
+                          href={buildWhatsAppLink(car.whatsappPrefill)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-primary fleet-car-cta"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <MessageCircle size={15} strokeWidth={1.5} />
+                          <span>Enquire</span>
+                        </a>
+                        <button
+                          type="button"
+                          className="btn-secondary fleet-car-reserve"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedCarId(car.id);
+                            setPreferredCar(carLabel);
+                            onSelectChapter(3);
+                          }}
+                        >
+                          <span>Reserve</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="fleet-dock">
+              <div className="occasion-cards">
+                {WEDDING_PACKAGES.map((pkg, idx) => (
+                  <button
+                    key={pkg.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedPkgIndex(idx);
+                      setDrawerOpen(true);
+                    }}
+                    className={`occasion-card ${selectedPkgIndex === idx ? 'is-selected' : ''}`}
+                  >
+                    <span className="occasion-meta">{pkg.occasion}</span>
+                    <span className="occasion-name">{pkg.title}</span>
+                    <span className="occasion-timing">{pkg.timing}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="fleet-dock-actions">
                 <button
-                  key={pkg.id}
                   type="button"
-                  onClick={() => {
-                    setSelectedPkgIndex(idx);
-                    setDrawerOpen(true);
-                  }}
-                  className={`occasion-card ${selectedPkgIndex === idx ? 'is-selected' : ''}`}
+                  onClick={() => setDrawerOpen((o) => !o)}
+                  className="btn-secondary"
                 >
-                  <span className="occasion-meta">{pkg.occasion}</span>
-                  <span className="occasion-name">{pkg.title}</span>
-                  <span className="occasion-timing">{pkg.timing}</span>
+                  <span>{drawerOpen ? 'Hide details' : 'Details'}</span>
                 </button>
-              ))}
-            </div>
-
-            <div className="fleet-dock-actions">
-              <button
-                type="button"
-                onClick={() => setDrawerOpen((o) => !o)}
-                className="btn-secondary"
-              >
-                <span>{drawerOpen ? 'Hide details' : 'Details'}</span>
-              </button>
-              <a
-                href={buildWhatsAppLink(currentPkg.whatsappPrefill)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                <MessageCircle size={16} strokeWidth={1.5} />
-                <span>Book on WhatsApp</span>
-              </a>
+                <a
+                  href={buildWhatsAppLink(currentPkg.whatsappPrefill)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  <MessageCircle size={16} strokeWidth={1.5} />
+                  <span>Book on WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -420,6 +483,20 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                     </option>
                   ))}
                   <option value="Pre-wedding shoot">Pre-wedding shoot</option>
+                </select>
+              </label>
+              <label className="form-field field">
+                <span>Preferred car</span>
+                <select value={preferredCar} onChange={(e) => setPreferredCar(e.target.value)}>
+                  {FLEET_CARS.map((car) => {
+                    const label = `${car.name} (${car.variant.split(' · ')[0]})`;
+                    return (
+                      <option key={car.id} value={label}>
+                        {label}
+                      </option>
+                    );
+                  })}
+                  <option value="Any available car">Any available car</option>
                 </select>
               </label>
               <label className="form-field field">

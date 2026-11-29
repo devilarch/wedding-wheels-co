@@ -33,6 +33,17 @@ export interface GalleryPhoto {
   category: string;
 }
 
+export interface FleetCar {
+  id: string;
+  name: string;
+  variant: string;
+  tag: string;
+  image: string;
+  objectPosition?: string;
+  summary: string;
+  whatsappPrefill: string;
+}
+
 export const BRAND_INFO = {
   name: 'Wedding Wheels Co.',
   shortName: 'WW',
@@ -245,6 +256,51 @@ export const WEDDING_PACKAGES: WeddingPackage[] = [
     ],
     whatsappPrefill:
       'Hello Kawish ji, I would like to book a cab (city/airport/outstation) with Wedding Wheels Co.',
+  },
+];
+
+export const FLEET_CARS: FleetCar[] = [
+  {
+    id: 'cla-white',
+    name: 'Mercedes-Benz CLA 200',
+    variant: 'Pearl White · Panoramic Roof',
+    tag: 'Luxury Coupe-Sedan',
+    image: '/images/fleet-cla-white.jpg',
+    summary: 'Sleek white Mercedes coupe-sedan for VIP wedding entries, shoots & executive rides.',
+    whatsappPrefill:
+      'Hello Kawish ji, I would like to enquire about the Pearl White Mercedes-Benz CLA 200.',
+  },
+  {
+    id: 'cla-silver',
+    name: 'Mercedes-Benz CLA 200',
+    variant: 'Metallic Silver · Wedding Edition',
+    tag: 'Luxury Wedding',
+    image: '/images/fleet-cla-silver.jpg',
+    objectPosition: 'center 58%',
+    summary: 'Silver CLA 200 styled with fresh ceremony florals for Baraat & grand receptions.',
+    whatsappPrefill:
+      'Hello Kawish ji, I would like to enquire about the Metallic Silver Mercedes-Benz CLA 200.',
+  },
+  {
+    id: 'audi-a6',
+    name: 'Audi A6',
+    variant: 'Glacier White · Black Alloys',
+    tag: 'Flagship Luxury',
+    image: '/images/fleet-audi-a6.jpg',
+    objectPosition: 'center 68%',
+    summary: 'Full-size executive Audi A6 with spacious rear cabin for the bride, groom & VIPs.',
+    whatsappPrefill:
+      'Hello Kawish ji, I would like to enquire about the Glacier White Audi A6.',
+  },
+  {
+    id: 'ciaz-blue',
+    name: 'Midnight-Blue Sedan',
+    variant: 'Executive Ciaz · Wedding & Cab',
+    tag: 'Wedding & Cab',
+    image: '/images/sedan-hero.jpg',
+    summary: 'Our signature floral-dressed wedding sedan and everyday city/outstation cab.',
+    whatsappPrefill:
+      'Hello Kawish ji, I would like to enquire about the Midnight-Blue Executive Sedan.',
   },
 ];
 

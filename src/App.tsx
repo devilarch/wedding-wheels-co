@@ -37,7 +37,7 @@ export function App() {
       if (galleryOpen) return;
       const target = e.target as HTMLElement | null;
       const scrollable = target?.closest(
-        '.surface-card, .package-drawer, .stage-split-hero'
+        '.surface-card, .package-drawer, .stage-split-hero, .stage-fleet'
       ) as HTMLElement | null;
       if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 4) {
         const atTop = scrollable.scrollTop <= 0;
@@ -82,7 +82,7 @@ export function App() {
       const target = e.target as HTMLElement | null;
       if (
         target?.closest(
-          'input, select, textarea, button, a, .package-drawer, .occasion-cards, .gallery-modal-backdrop, .stage-split-hero'
+          'input, select, textarea, button, a, .package-drawer, .occasion-cards, .gallery-modal-backdrop, .stage-split-hero, .stage-fleet'
         )
       ) {
         touchStartRef.current = null;
