@@ -118,7 +118,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         <div className="footer-left">
           <span className="footer-num tabular">{currentMeta.number}</span>
           <span className="footer-title">{currentMeta.label}</span>
-          <span className="footer-hint">Swipe or scroll</span>
+          <span className="footer-hint">Swipe left/right</span>
         </div>
 
         <div className="stepper">

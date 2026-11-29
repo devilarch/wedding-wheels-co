@@ -1559,11 +1559,33 @@ input[type='date'] {
 
 @media (max-width: 640px) {
   .site-header {
-    padding: env(safe-area-inset-top, 0px) 16px 0;
+    padding: env(safe-area-inset-top, 0px) 12px 0;
+    gap: 8px;
+  }
+
+  .brand-link {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .brand-mark-header {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .site-footer {
-    padding: 0 16px env(safe-area-inset-bottom, 0px);
+    padding: 0 12px env(safe-area-inset-bottom, 0px);
   }
 
   .brand-city,
@@ -1614,12 +1636,14 @@ input[type='date'] {
 
   .header-actions {
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .btn-header-action {
-    height: 38px;
-    padding: 0 12px;
-    font-size: 12.5px;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .gallery-modal-backdrop {

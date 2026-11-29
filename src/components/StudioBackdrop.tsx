@@ -10,7 +10,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
   activeChapter,
   swipeProgress,
 }) => {
-  const dragShiftY = -swipeProgress * 48;
+  const dragShiftX = -swipeProgress * 48;
 
   const heroVisible = activeChapter !== 1;
   const sideVisible = activeChapter === 1;
@@ -21,7 +21,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
       <div
         className={`studio-layer studio-layer-hero is-ch-${activeChapter} ${heroVisible ? 'is-visible' : ''}`}
         style={{
-          transform: `translate3d(0, ${dragShiftY}px, 0)`,
+          transform: `translate3d(${dragShiftX}px, 0, 0)`,
         }}
       >
         <img
@@ -35,7 +35,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
       <div
         className={`studio-layer studio-layer-side ${sideVisible ? 'is-visible' : ''}`}
         style={{
-          transform: `translate3d(0, ${dragShiftY}px, 0)`,
+          transform: `translate3d(${dragShiftX}px, 0, 0)`,
         }}
       >
         <img
