@@ -74,11 +74,11 @@ export const CHAPTERS: ChapterMeta[] = [
   {
     index: 1,
     number: '02',
-    label: 'Fleet & packages',
+    label: 'Our fleet',
     shortLabel: 'Fleet',
-    headline: 'Wedding charters & cab service',
+    headline: 'Wedding & executive fleet',
     subline:
-      'Executive sedans for Baraat arrivals, Vidaai departures, airport pickups, and outstation cab rides.',
+      'Choose from two Mercedes-Benz CLA 200 sedans, our Audi A6, or our signature midnight-blue sedan.',
   },
   {
     index: 2,

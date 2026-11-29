@@ -3,14 +3,12 @@ import QRCode from 'qrcode';
 import {
   ArrowRight,
   Calendar,
-  Check,
   Copy,
   ExternalLink,
   MapPin,
   MessageCircle,
   Phone,
   User,
-  X,
 } from 'lucide-react';
 import {
   BRAND_INFO,
@@ -36,8 +34,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
   const [weddingPick, setWeddingPick] = useState(WEDDING_CHIPS[0]);
   const [cabPick, setCabPick] = useState(CAB_CHIPS[0]);
   const [selectedCarId, setSelectedCarId] = useState(FLEET_CARS[0].id);
-  const [selectedPkgIndex, setSelectedPkgIndex] = useState(0);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedCraft, setSelectedCraft] = useState(0);
   const [craftSwapping, setCraftSwapping] = useState(false);
 
@@ -63,22 +59,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
       .then((url) => setQrDataUrl(url))
       .catch(() => {});
   }, []);
-
-  useEffect(() => {
-    if (activeChapter !== 1 && drawerOpen) {
-      setDrawerOpen(false);
-    }
-  }, [activeChapter, drawerOpen]);
-
-  useEffect(() => {
-    const onEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && drawerOpen) {
-        setDrawerOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onEsc);
-    return () => window.removeEventListener('keydown', onEsc);
-  }, [drawerOpen]);
 
   const handleSelectCraft = (idx: number) => {
     if (idx === selectedCraft) return;
@@ -109,7 +89,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
     }
   };
 
-  const currentPkg = WEDDING_PACKAGES[selectedPkgIndex];
   const currentCraft = CRAFT_HIGHLIGHTS[selectedCraft];
 
   const customInquiryHref = buildWhatsAppLink(
@@ -320,87 +299,6 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                   </article>
                 );
               })}
-            </div>
-
-            <div className="fleet-dock">
-              <div className="occasion-cards">
-                {WEDDING_PACKAGES.map((pkg, idx) => (
-                  <button
-                    key={pkg.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedPkgIndex(idx);
-                      setDrawerOpen(true);
-                    }}
-                    className={`occasion-card ${selectedPkgIndex === idx ? 'is-selected' : ''}`}
-                  >
-                    <span className="occasion-meta">{pkg.occasion}</span>
-                    <span className="occasion-name">{pkg.title}</span>
-                    <span className="occasion-timing">{pkg.timing}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="fleet-dock-actions">
-                <button
-                  type="button"
-                  onClick={() => setDrawerOpen((o) => !o)}
-                  className="btn-secondary"
-                >
-                  <span>{drawerOpen ? 'Hide details' : 'Details'}</span>
-                </button>
-                <a
-                  href={buildWhatsAppLink(currentPkg.whatsappPrefill)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <MessageCircle size={16} strokeWidth={1.5} />
-                  <span>Book on WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={`package-drawer ${drawerOpen ? 'is-open' : ''}`}
-            role="dialog"
-            aria-label={currentPkg.title}
-            aria-hidden={!drawerOpen}
-          >
-            <div className="drawer-top">
-              <div>
-                <span className="drawer-kicker">{currentPkg.occasion}</span>
-                <h3 className="drawer-title">{currentPkg.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                className="icon-btn"
-                aria-label="Close package details"
-              >
-                <X size={16} strokeWidth={1.5} />
-              </button>
-            </div>
-            <p className="drawer-desc">{currentPkg.summary}</p>
-            <ul className="check-list">
-              {currentPkg.inclusions.map((item) => (
-                <li key={item}>
-                  <Check size={16} strokeWidth={1.5} className="accent-icon" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="drawer-footer">
-              <a
-                href={buildWhatsAppLink(currentPkg.whatsappPrefill)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                <MessageCircle size={16} strokeWidth={1.5} />
-                <span>Enquire on WhatsApp</span>
-              </a>
             </div>
           </div>
         </section>

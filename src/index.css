@@ -92,7 +92,6 @@ input[type='date'] {
 }
 
 .surface-card,
-.package-drawer,
 .gallery-thumbs {
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 242, 235, 0.16) transparent;
@@ -944,154 +943,6 @@ input[type='date'] {
   font-size: 13px;
 }
 
-.fleet-dock {
-  pointer-events: auto;
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.occasion-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.occasion-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: var(--surface-card);
-  text-align: left;
-  cursor: pointer;
-  min-width: 180px;
-  transition: border-color 160ms var(--ease-out),
-    background-color 160ms var(--ease-out),
-    transform 160ms var(--ease-out);
-}
-
-.occasion-card:active {
-  transform: scale(0.97);
-}
-
-.occasion-card.is-selected {
-  background: var(--surface-raised);
-  border-color: var(--accent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.occasion-meta {
-  font-size: 11px;
-  color: var(--accent);
-}
-
-.occasion-name {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.occasion-timing {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.fleet-dock-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Origin-aware / Slide Drawer */
-.package-drawer {
-  position: fixed;
-  right: 24px;
-  bottom: 136px;
-  z-index: 35;
-  width: min(400px, calc(100vw - 32px));
-  padding: 20px;
-  border-radius: 16px;
-  background: var(--surface-card);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(12px) scale(0.96);
-  transform-origin: bottom right;
-  transition: opacity 220ms var(--ease-drawer),
-    transform 260ms var(--ease-drawer),
-    visibility 220ms linear;
-}
-
-.package-drawer.is-open {
-  pointer-events: auto;
-  visibility: visible;
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.drawer-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.drawer-kicker {
-  display: block;
-  font-size: 12px;
-  color: var(--accent);
-}
-
-.drawer-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.drawer-desc {
-  margin: 0 0 16px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.check-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.check-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--text-primary);
-}
-
-.accent-icon {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.drawer-footer {
-  margin-top: 16px;
-}
-
 /* =========================================================
    SURFACE CARDS (CHAPTERS 03, 04, 05)
    ========================================================= */
@@ -1609,7 +1460,6 @@ input[type='date'] {
   .btn-header-action:hover,
   .btn-secondary:hover,
   .craft-item:hover,
-  .occasion-card:hover,
   .fleet-car-card:hover,
   .pillar-chip:hover,
   .gallery-arrow:hover {
@@ -1860,52 +1710,12 @@ input[type='date'] {
 
   .stage-fleet {
     align-items: stretch;
-    justify-content: flex-end;
-    gap: 12px;
+    justify-content: flex-start;
   }
 
   .fleet-header {
     text-align: left;
     max-width: 100%;
-  }
-
-  .occasion-cards {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    touch-action: pan-x;
-    overscroll-behavior-x: contain;
-    padding-right: 28px;
-    padding-bottom: 4px;
-  }
-
-  .occasion-card {
-    min-width: 144px;
-    padding: 10px 12px;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-  }
-
-  .fleet-dock-actions {
-    width: 100%;
-  }
-
-  .fleet-dock-actions .btn-secondary,
-  .fleet-dock-actions .btn-primary {
-    flex: 1;
-    white-space: nowrap;
-    padding: 0 12px;
-    font-size: 13px;
-  }
-
-  .package-drawer {
-    left: 16px;
-    right: 16px;
-    width: auto;
-    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
-    background: #10131c;
-    overscroll-behavior: contain;
   }
 
   .surface-card {
