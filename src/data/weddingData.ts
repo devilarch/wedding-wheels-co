@@ -276,7 +276,7 @@ export const FLEET_CARS: FleetCar[] = [
     variant: 'Metallic Silver · Wedding Edition',
     tag: 'Luxury Wedding',
     image: '/images/fleet-cla-silver.jpg',
-    objectPosition: 'center 58%',
+    objectPosition: 'center 74%',
     summary: 'Silver CLA 200 styled with fresh ceremony florals for Baraat & grand receptions.',
     whatsappPrefill:
       'Hello Kawish ji, I would like to enquire about the Metallic Silver Mercedes-Benz CLA 200.',
@@ -287,7 +287,7 @@ export const FLEET_CARS: FleetCar[] = [
     variant: 'Glacier White · Black Alloys',
     tag: 'Flagship Luxury',
     image: '/images/fleet-audi-a6.jpg',
-    objectPosition: 'center 68%',
+    objectPosition: 'center 76%',
     summary: 'Full-size executive Audi A6 with spacious rear cabin for the bride, groom & VIPs.',
     whatsappPrefill:
       'Hello Kawish ji, I would like to enquire about the Glacier White Audi A6.',
