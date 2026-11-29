@@ -1,9 +1,10 @@
 :root {
   /* Obsidian studio palette */
   --bg-studio: #08090d;
-  --surface-card: rgba(14, 16, 22, 0.92);
+  --surface-card: rgba(14, 16, 22, 0.9);
   --surface-elevated: #141720;
   --surface-raised: #1c202c;
+  --shadow-card: inset 0 1px 0 rgba(245, 242, 235, 0.06), 0 20px 48px rgba(0, 0, 0, 0.48);
 
   /* Text roles */
   --text-primary: #f5f2eb;
@@ -285,6 +286,12 @@ input[type='date'] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 9, 13, 0.92) 0%,
+    rgba(8, 9, 13, 0.58) 68%,
+    transparent 100%
+  );
 }
 
 .brand-link {
@@ -457,6 +464,12 @@ input[type='date'] {
   align-items: center;
   justify-content: space-between;
   pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(8, 9, 13, 0.92) 0%,
+    rgba(8, 9, 13, 0.56) 68%,
+    transparent 100%
+  );
 }
 
 .site-footer > * {
@@ -616,6 +629,11 @@ input[type='date'] {
   touch-action: pan-y;
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 242, 235, 0.16) transparent;
+  background: radial-gradient(
+    ellipse 64% 42% at 50% 0%,
+    rgba(201, 168, 76, 0.065),
+    transparent 72%
+  );
 }
 
 .split-hero-wrap {
@@ -666,8 +684,9 @@ input[type='date'] {
   border-radius: 16px;
   border: 1px solid var(--hairline-strong);
   background: var(--surface-card);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
-  transition: border-color 180ms var(--ease-out);
+  transition: border-color 180ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
 .pillar-media {
@@ -677,11 +696,21 @@ input[type='date'] {
   overflow: hidden;
 }
 
+.pillar-media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 44px;
+  background: linear-gradient(to top, rgba(14, 16, 22, 0.92), transparent);
+  pointer-events: none;
+}
+
 .pillar-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 420ms var(--ease-drawer);
 }
 
 .pillar-media.is-wedding img,
@@ -715,7 +744,8 @@ input[type='date'] {
   font-family: var(--font-display);
   font-size: clamp(24px, 2.2vw, 28px);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   color: var(--text-primary);
 }
@@ -859,6 +889,7 @@ input[type='date'] {
   border-radius: 14px;
   border: 1px solid var(--hairline);
   background: var(--surface-card);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   cursor: pointer;
   transition: border-color 180ms var(--ease-out),
@@ -878,11 +909,21 @@ input[type='date'] {
   overflow: hidden;
 }
 
+.fleet-car-media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36px;
+  background: linear-gradient(to top, rgba(14, 16, 22, 0.9), transparent);
+  pointer-events: none;
+}
+
 .fleet-car-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 420ms var(--ease-drawer);
 }
 
 .fleet-car-tag {
@@ -910,7 +951,8 @@ input[type='date'] {
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
@@ -957,6 +999,7 @@ input[type='date'] {
   border-radius: 16px;
   background: var(--surface-card);
   border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
 }
 
 .section-title {
@@ -964,7 +1007,8 @@ input[type='date'] {
   font-family: var(--font-display);
   font-size: clamp(28px, 3vw, 36px);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   color: var(--text-primary);
 }
@@ -1466,10 +1510,17 @@ input[type='date'] {
   .btn-header-action:hover,
   .btn-secondary:hover,
   .craft-item:hover,
-  .fleet-car-card:hover,
   .pillar-chip:hover,
   .gallery-arrow:hover {
     border-color: var(--hairline-strong);
+  }
+  .pillar-card:hover,
+  .fleet-car-card:hover {
+    border-color: rgba(201, 168, 76, 0.36);
+  }
+  .pillar-card:hover .pillar-media img,
+  .fleet-car-card:hover .fleet-car-media img {
+    transform: scale(1.03);
   }
   .gallery-thumb-btn:hover {
     opacity: 0.92;
