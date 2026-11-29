@@ -383,7 +383,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                   <option value="Pre-wedding shoot">Pre-wedding shoot</option>
                 </select>
               </label>
-              <label className="form-field field">
+              <label className="form-field field field-full">
                 <span>Preferred car</span>
                 <select value={preferredCar} onChange={(e) => setPreferredCar(e.target.value)}>
                   {FLEET_CARS.map((car) => {

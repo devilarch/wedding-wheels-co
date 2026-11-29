@@ -613,6 +613,7 @@ input[type='date'] {
   justify-content: center;
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 242, 235, 0.16) transparent;
 }
@@ -828,6 +829,7 @@ input[type='date'] {
   justify-content: flex-start;
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 242, 235, 0.16) transparent;
 }
@@ -1057,6 +1059,10 @@ input[type='date'] {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
 }
 
 .field span {
@@ -1539,6 +1545,16 @@ input[type='date'] {
   .field select {
     font-size: 16px;
   }
+
+  .pillar-chip {
+    min-height: 40px;
+    padding: 0 14px;
+  }
+
+  .fleet-car-cta,
+  .fleet-car-reserve {
+    min-height: 42px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1601,9 +1617,9 @@ input[type='date'] {
   }
 
   .btn-header-action {
-    height: 34px;
-    padding: 0 10px;
-    font-size: 12px;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 12.5px;
   }
 
   .gallery-modal-backdrop {
@@ -1671,8 +1687,16 @@ input[type='date'] {
   }
 
   .split-hero-wrap {
-    gap: 16px;
-    padding-bottom: 12px;
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  .split-hero-title {
+    font-size: clamp(28px, 7.5vw, 34px);
+  }
+
+  .split-hero-sub {
+    font-size: 13.5px;
   }
 
   .split-pillars {
