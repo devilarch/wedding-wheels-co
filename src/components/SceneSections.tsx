@@ -139,9 +139,9 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
             <div className="split-pillars">
               {/* Pillar 1: Wedding Cars */}
               <article className="pillar-card" aria-label="Wedding Car Rental">
-                <div className="pillar-media">
+                <div className="pillar-media is-wedding">
                   <img
-                    src="/images/sedan-hero.jpg"
+                    src="/images/sedan-side.jpg"
                     alt="Floral decorated midnight-blue wedding sedan"
                     draggable={false}
                   />
@@ -193,8 +193,8 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
               <article className="pillar-card" aria-label="Cab Service">
                 <div className="pillar-media is-cab">
                   <img
-                    src="/images/sedan-side.jpg"
-                    alt="Clean executive sedan for cab service"
+                    src="/images/cab-white.jpg"
+                    alt="Clean pearl-white executive sedan for cab service"
                     draggable={false}
                   />
                   <span className="pillar-badge">Cab Service</span>

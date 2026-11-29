@@ -672,7 +672,7 @@ input[type='date'] {
 .pillar-media {
   position: relative;
   height: 196px;
-  background: #0b0d14;
+  background: #06070b;
   overflow: hidden;
 }
 
@@ -683,9 +683,10 @@ input[type='date'] {
   display: block;
 }
 
+.pillar-media.is-wedding img,
 .pillar-media.is-cab img {
   object-fit: contain;
-  padding: 14px;
+  padding: 10px 14px;
 }
 
 .pillar-badge {
