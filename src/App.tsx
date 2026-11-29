@@ -36,7 +36,9 @@ export function App() {
     const onWheel = (e: WheelEvent) => {
       if (galleryOpen) return;
       const target = e.target as HTMLElement | null;
-      const scrollable = target?.closest('.surface-card, .package-drawer') as HTMLElement | null;
+      const scrollable = target?.closest(
+        '.surface-card, .package-drawer, .stage-split-hero'
+      ) as HTMLElement | null;
       if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 4) {
         const atTop = scrollable.scrollTop <= 0;
         const atBottom =
@@ -80,7 +82,7 @@ export function App() {
       const target = e.target as HTMLElement | null;
       if (
         target?.closest(
-          'input, select, textarea, button, a, .package-drawer, .occasion-cards, .gallery-modal-backdrop'
+          'input, select, textarea, button, a, .package-drawer, .occasion-cards, .gallery-modal-backdrop, .stage-split-hero'
         )
       ) {
         touchStartRef.current = null;

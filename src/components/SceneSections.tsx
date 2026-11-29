@@ -25,10 +25,15 @@ interface SceneSectionsProps {
   onSelectChapter: (idx: number) => void;
 }
 
+const WEDDING_CHIPS = ['Groom & Baraat', 'Bride & Groom Vidaai', 'Full-Day Charter'];
+const CAB_CHIPS = ['Airport & Station', 'Local City Ride', 'Outstation Bihar'];
+
 export const SceneSections: React.FC<SceneSectionsProps> = ({
   activeChapter,
   onSelectChapter,
 }) => {
+  const [weddingPick, setWeddingPick] = useState(WEDDING_CHIPS[0]);
+  const [cabPick, setCabPick] = useState(CAB_CHIPS[0]);
   const [selectedPkgIndex, setSelectedPkgIndex] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedCraft, setSelectedCraft] = useState(0);
@@ -115,37 +120,129 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
 
   return (
     <main className="stages-layer">
-      {/* 01 · Arrival */}
+      {/* 01 · Arrival (Split Pillars: Wedding Cars & Cab Service) */}
       {activeChapter === 0 && (
-        <section className="stage stage-hero" aria-label="Arrival">
-          <div className="hero-editorial">
-            <div className="sig-row">
-              <span className="sig-line" />
-              <span className="sig-text">{BRAND_INFO.subtitle}</span>
+        <section className="stage stage-split-hero" aria-label="Arrival">
+          <div className="split-hero-wrap">
+            <div className="split-hero-intro">
+              <div className="sig-row split-sig-row">
+                <span className="sig-line" />
+                <span className="sig-text">{BRAND_INFO.subtitle}</span>
+              </div>
+              <h1 className="split-hero-title">Wedding cars &amp; cab service in Patna</h1>
+              <p className="split-hero-sub">
+                Choose ceremonial floral wedding rentals or everyday chauffeur-driven cabs — direct
+                booking with {BRAND_INFO.owner}.
+              </p>
             </div>
 
-            <h1 className="hero-headline">{CHAPTERS[0].headline}</h1>
+            <div className="split-pillars">
+              {/* Pillar 1: Wedding Cars */}
+              <article className="pillar-card" aria-label="Wedding Car Rental">
+                <div className="pillar-media">
+                  <img
+                    src="/images/sedan-hero.jpg"
+                    alt="Floral decorated midnight-blue wedding sedan"
+                    draggable={false}
+                  />
+                  <span className="pillar-badge">Wedding Cars</span>
+                </div>
+                <div className="pillar-body">
+                  <h2 className="pillar-title">Ceremonial Wedding Rentals</h2>
+                  <p className="pillar-desc">
+                    Fresh floral hood bouquets, satin V-ribbons, and uniformed chauffeurs arriving
+                    ahead of every muhurat.
+                  </p>
+                  <div className="pillar-chips" role="group" aria-label="Wedding occasion">
+                    {WEDDING_CHIPS.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => setWeddingPick(chip)}
+                        className={`pillar-chip ${weddingPick === chip ? 'is-active' : ''}`}
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="pillar-actions">
+                    <a
+                      href={buildWhatsAppLink(
+                        `Hello ${BRAND_INFO.owner} ji, I would like to book a wedding car for ${weddingPick}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary pillar-btn-grow"
+                    >
+                      <MessageCircle size={16} strokeWidth={1.5} />
+                      <span>Book Wedding Car</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onSelectChapter(1)}
+                      className="btn-secondary"
+                    >
+                      <span>Packages</span>
+                      <ArrowRight size={16} strokeWidth={1.5} />
+                    </button>
+                  </div>
+                </div>
+              </article>
 
-            <p className="hero-lead">{CHAPTERS[0].subline}</p>
-
-            <div className="btn-row">
-              <button
-                type="button"
-                onClick={() => onSelectChapter(1)}
-                className="btn-primary"
-              >
-                <span>Explore fleet</span>
-                <ArrowRight size={16} strokeWidth={1.5} />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onSelectChapter(4)}
-                className="btn-secondary"
-              >
-                <Phone size={16} strokeWidth={1.5} />
-                <span className="tabular">{BRAND_INFO.phoneDisplay}</span>
-              </button>
+              {/* Pillar 2: Cab Service */}
+              <article className="pillar-card" aria-label="Cab Service">
+                <div className="pillar-media is-cab">
+                  <img
+                    src="/images/sedan-side.jpg"
+                    alt="Clean executive sedan for cab service"
+                    draggable={false}
+                  />
+                  <span className="pillar-badge">Cab Service</span>
+                </div>
+                <div className="pillar-body">
+                  <h2 className="pillar-title">City, Airport &amp; Outstation Cabs</h2>
+                  <p className="pillar-desc">
+                    Spotless AC executive sedan for Patna Airport pickups, railway drops, hourly
+                    city trips, and Bihar outstation travel.
+                  </p>
+                  <div className="pillar-chips" role="group" aria-label="Cab ride type">
+                    {CAB_CHIPS.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => setCabPick(chip)}
+                        className={`pillar-chip ${cabPick === chip ? 'is-active' : ''}`}
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="pillar-actions">
+                    <a
+                      href={buildWhatsAppLink(
+                        `Hello ${BRAND_INFO.owner} ji, I would like to book a cab (${cabPick}) in Patna.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary pillar-btn-grow"
+                    >
+                      <MessageCircle size={16} strokeWidth={1.5} />
+                      <span>Book a Cab</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOccasion('City & outstation cab');
+                        onSelectChapter(3);
+                      }}
+                      className="btn-secondary"
+                    >
+                      <span>Reserve</span>
+                      <ArrowRight size={16} strokeWidth={1.5} />
+                    </button>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </section>
