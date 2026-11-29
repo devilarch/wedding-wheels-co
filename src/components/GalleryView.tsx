@@ -13,8 +13,20 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ open, onClose }) => {
   const [direction, setDirection] = useState<1 | -1>(1);
   const [swapping, setSwapping] = useState(false);
 
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
+      requestAnimationFrame(() => closeBtnRef.current?.focus());
+    } else if (previousFocusRef.current) {
+      previousFocusRef.current.focus();
+      previousFocusRef.current = null;
+    }
+  }, [open]);
 
   const goToPhoto = useCallback(
     (nextIndex: number, dir?: 1 | -1) => {
@@ -114,6 +126,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ open, onClose }) => {
           <div className="gallery-top-controls">
             <span className="gallery-counter tabular">{counterLabel}</span>
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
               className="icon-btn"

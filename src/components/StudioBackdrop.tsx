@@ -47,7 +47,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
       </div>
 
       <div className={`studio-contact-mark ${contactMonogramVisible ? 'is-visible' : ''}`}>
-        <BrandMark className="w-20 h-20" />
+        <BrandMark className="brand-mark-contact" />
         <span className="studio-contact-motto">Make every journey a celebration</span>
       </div>
 

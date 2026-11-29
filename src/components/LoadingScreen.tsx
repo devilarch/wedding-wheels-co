@@ -21,7 +21,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   return (
     <div className={`loader-overlay ${fading ? 'is-fading' : ''}`} aria-hidden={fading}>
       <div className="loader-inner">
-        <BrandMark className="w-10 h-10" />
+        <BrandMark className="brand-mark-loader" />
         <span className="loader-title">{BRAND_INFO.name}</span>
       </div>
     </div>

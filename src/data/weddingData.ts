@@ -37,7 +37,7 @@ export const BRAND_INFO = {
   name: 'Wedding Wheels Co.',
   shortName: 'WW',
   tagline: 'Drive your big day in style',
-  subtitle: 'Sedan for the bride, groom and more',
+  subtitle: 'Wedding cars & cab service · Patna',
   motto: 'Luxury, elegance, and lasting memories',
   footerMotto: 'Make every journey a celebration',
   owner: 'Kawish Areeb',
@@ -58,16 +58,16 @@ export const CHAPTERS: ChapterMeta[] = [
     shortLabel: 'Arrival',
     headline: 'Drive your big day in style',
     subline:
-      'Chauffeur-driven midnight-blue sedans dressed with fresh florals for weddings across Patna.',
+      'Chauffeur-driven midnight-blue sedans for weddings, airport transfers, and everyday cab bookings across Patna.',
   },
   {
     index: 1,
     number: '02',
     label: 'Fleet & packages',
     shortLabel: 'Fleet',
-    headline: 'Tailored for every ceremony',
+    headline: 'Wedding charters & cab service',
     subline:
-      'Executive sedans styled for Baraat arrivals, Vidaai departures, and full-day wedding charters.',
+      'Executive sedans for Baraat arrivals, Vidaai departures, airport pickups, and outstation cab rides.',
   },
   {
     index: 2,
@@ -83,9 +83,9 @@ export const CHAPTERS: ChapterMeta[] = [
     number: '04',
     label: 'Reserve',
     shortLabel: 'Reserve',
-    headline: 'Request your wedding date',
+    headline: 'Request your date or cab',
     subline:
-      'Send your ceremony date and pickup location directly to Kawish Areeb on WhatsApp.',
+      'Send your wedding date or cab pickup details directly to Kawish Areeb on WhatsApp.',
   },
   {
     index: 4,
@@ -230,6 +230,21 @@ export const WEDDING_PACKAGES: WeddingPackage[] = [
     ],
     whatsappPrefill:
       'Hello Kawish ji, I need a Full-day wedding charter sedan in Patna.',
+  },
+  {
+    id: 'cab-service',
+    occasion: 'Cab service',
+    title: 'City & outstation cab',
+    timing: 'Airport · Local · Outstation',
+    summary:
+      'Reliable chauffeur-driven sedan for everyday Patna rides, airport pickups, and outstation travel across Bihar.',
+    inclusions: [
+      'Patna airport & railway station transfers',
+      'Hourly city rides & full-day outstation trips',
+      'Clean, air-conditioned chauffeur-driven sedan',
+    ],
+    whatsappPrefill:
+      'Hello Kawish ji, I would like to book a cab (city/airport/outstation) with Wedding Wheels Co.',
   },
 ];
 

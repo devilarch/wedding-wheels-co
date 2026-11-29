@@ -425,9 +425,9 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
                 <div className="contact-tile">
                   <Calendar size={16} strokeWidth={1.5} className="tile-icon" />
                   <div>
-                    <div className="tile-label">Bookings</div>
-                    <div className="tile-value">By prior reservation</div>
-                    <div className="tile-sub">Patna & outstation routes</div>
+                    <div className="tile-label">Services</div>
+                    <div className="tile-value">Wedding cars &amp; cab service</div>
+                    <div className="tile-sub">Patna &amp; outstation routes</div>
                   </div>
                 </div>
               </div>
@@ -435,7 +435,7 @@ export const SceneSections: React.FC<SceneSectionsProps> = ({
               <div className="btn-row card-actions">
                 <a
                   href={buildWhatsAppLink(
-                    `Hello ${BRAND_INFO.owner} ji, I visited the Wedding Wheels Co. website and would like to enquire about a wedding sedan.`
+                    `Hello ${BRAND_INFO.owner} ji, I visited the Wedding Wheels Co. website and would like to enquire about a wedding car or cab booking.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -8,7 +8,7 @@
   /* Text roles */
   --text-primary: #f5f2eb;
   --text-secondary: #a7a49c;
-  --text-muted: #767570;
+  --text-muted: #8f8d85;
 
   /* Hairlines & brushed champagne accent */
   --hairline: rgba(245, 242, 235, 0.08);
@@ -75,10 +75,46 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+::selection {
+  background: rgba(201, 168, 76, 0.28);
+  color: var(--text-primary);
+}
+
 input,
 select {
   font-family: inherit;
   user-select: text;
+  caret-color: var(--accent);
+}
+
+input[type='date'] {
+  color-scheme: dark;
+}
+
+.surface-card,
+.package-drawer,
+.gallery-thumbs {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 242, 235, 0.16) transparent;
+}
+
+.brand-mark-header {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-mark-loader {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.brand-mark-contact {
+  width: 80px;
+  height: 80px;
+  display: block;
 }
 
 .tabular {
@@ -552,6 +588,7 @@ select {
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--text-primary);
 }
 
@@ -705,14 +742,18 @@ select {
   border: 1px solid var(--hairline-strong);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   transform: translateY(12px) scale(0.96);
   transform-origin: bottom right;
-  transition: opacity 220ms var(--ease-drawer), transform 260ms var(--ease-drawer);
+  transition: opacity 220ms var(--ease-drawer),
+    transform 260ms var(--ease-drawer),
+    visibility 220ms linear;
 }
 
 .package-drawer.is-open {
   pointer-events: auto;
+  visibility: visible;
   opacity: 1;
   transform: translateY(0) scale(1);
 }
@@ -791,6 +832,7 @@ select {
   font-size: clamp(28px, 3vw, 36px);
   font-weight: 400;
   line-height: 1.1;
+  text-wrap: balance;
   color: var(--text-primary);
 }
 
@@ -799,48 +841,6 @@ select {
   font-size: 14px;
   line-height: 1.55;
   color: var(--text-secondary);
-}
-
-/* Mood & Craft Controls */
-.mood-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.mood-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid var(--hairline);
-  background: var(--surface-elevated);
-  font-size: 13px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: border-color 160ms var(--ease-out),
-    color 160ms var(--ease-out),
-    transform 160ms var(--ease-out);
-}
-
-.mood-btn:active {
-  transform: scale(0.97);
-}
-
-.mood-btn.is-active {
-  color: var(--text-primary);
-  background: var(--surface-raised);
-  border-color: var(--accent);
-}
-
-.mood-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  border: 1px solid var(--hairline-strong);
 }
 
 .craft-list {
@@ -1328,7 +1328,6 @@ select {
   .icon-btn:hover,
   .btn-header-action:hover,
   .btn-secondary:hover,
-  .mood-btn:hover,
   .craft-item:hover,
   .occasion-card:hover,
   .gallery-arrow:hover {
@@ -1607,17 +1606,6 @@ select {
   .section-lead {
     margin-bottom: 12px;
     font-size: 13px;
-  }
-
-  .mood-row {
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-
-  .mood-btn {
-    height: 32px;
-    padding: 0 10px;
-    font-size: 12px;
   }
 
   .craft-list {

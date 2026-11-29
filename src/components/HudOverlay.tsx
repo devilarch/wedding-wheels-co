@@ -50,7 +50,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           onClick={() => onSelectChapter(0)}
           aria-label="Return to Arrival"
         >
-          <BrandMark className="w-8 h-8" />
+          <BrandMark className="brand-mark-header" />
           <span className="brand-text">
             <span className="brand-name">{BRAND_INFO.name}</span>
             <span className="brand-city">{BRAND_INFO.city}</span>
@@ -69,6 +69,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                   }}
                   type="button"
                   onClick={() => onSelectChapter(ch.index)}
+                  aria-current={activeChapter === ch.index ? 'page' : undefined}
                   className="clip-tab-btn"
                 >
                   <span className="clip-tab-num">{ch.number}</span>
@@ -96,6 +97,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           <button
             type="button"
             onClick={onOpenGallery}
+            aria-expanded={galleryOpen}
             className={`btn-header-action ${galleryOpen ? 'is-active' : ''}`}
           >
             <Images size={16} strokeWidth={1.5} />
